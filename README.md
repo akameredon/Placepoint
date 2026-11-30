@@ -68,3 +68,41 @@ The standard `next build` output also still deploys to Vercel or any Node host.
 | `GET /api/v1/postcodes/{postcode}/places` | Placepoints in a building |
 | `GET /api/health` | Database and NIPOST status |
 | `POST /api/postcode/level2-probe` | Restricted L2 diagnostic; requires a bearer secret and explicit `NIPOST_MAX_LEVEL=2` opt-in. Performs a free L1 precheck first and redacts the house address from its response. |
+
+## Public-interest use cases
+
+- Last-metre navigation for deliveries, visitors and service providers.
+- More precise location sharing for emergency-response coordination.
+- Better address resolution for small businesses and informal settlements.
+- A reusable location layer for logistics and local commerce.
+
+These are intended use cases. Do not present emergency-response performance or national coverage as proven without a measured pilot.
+
+## Impact measurement plan
+
+A pilot should report:
+- Number of locations created, verified and still reachable.
+- Successful resolution rate from QR scan or shared code.
+- Median time for a first-time visitor to locate the correct entrance.
+- Failed, stale or duplicate location reports.
+- Participation by neighbourhood and type of location, using privacy-preserving aggregation.
+- User-reported usefulness from residents, delivery workers and participating organisations.
+
+Publish the pilot geography, sample size, collection dates and methodology with any impact claims.
+
+## Privacy, safety and data quality
+
+Location records can expose homes and sensitive facilities. Obtain informed consent before publishing a precise point, provide a clear removal path, minimise personal data, and avoid exposing edit credentials. Do not imply that a mapped point is an officially verified emergency address. Validate the location and NIPOST source data independently.
+
+## Grant and pilot readiness
+
+Placepoint may be relevant to digital public infrastructure, inclusive logistics, civic technology, local commerce and emergency-access pilots. A funding application should include a reproducible demo, NIPOST integration evidence, a privacy review, a defined pilot partner and baseline-versus-after measurements. No grant eligibility or institutional endorsement is implied by this repository.
+
+## Roadmap
+
+- [ ] Publish a reproducible pilot protocol and baseline measures.
+- [ ] Recruit a small, consent-based pilot cohort.
+- [ ] Validate address and entrance accuracy with field checks.
+- [ ] Conduct privacy and security review of precise-location handling.
+- [ ] Document API reliability, uptime and failure recovery.
+- [ ] Publish a pilot report with limitations and lessons learned.
